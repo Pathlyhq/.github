@@ -1,70 +1,41 @@
 # Pathly
 
-**Synthetic monitoring for teams that live in code.**
+**Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.**
 
-Pathly watches your HTTP endpoints and browser journeys from the outside.
-When something breaks, you get a signed webhook, an incident, and an SLA trail — not a surprise from a customer.
+Uptime checks tell you the server answered. Pathly replays the journeys that matter (login, cart, checkout) in a real Chrome from the EU, and tells you which step broke, with a screenshot.
 
-- **Product**: [pathlyhq.com](https://pathlyhq.com/?utm_source=github&utm_medium=org_profile&utm_campaign=b2d)
-- **Developers**: [pathlyhq.com/en/developers](https://pathlyhq.com/en/developers?utm_source=github&utm_medium=org_profile&utm_campaign=b2d)
+- **Try it without an account**: [pathlyhq.com/try-flow](https://pathlyhq.com/en/try-flow?utm_source=github&utm_medium=org_profile&utm_campaign=b2d)
+- **Developers docs**: [pathlyhq.com/developers](https://pathlyhq.com/en/developers?utm_source=github&utm_medium=org_profile&utm_campaign=b2d) (EN / FR / ES / DE)
 - **OpenAPI**: `https://api.pathlyhq.com/public/openapi.json`
-- **Auth**: `PATHLY_API_TOKEN` (Bearer, scopes, never commit the secret)
 
-## Official integrations
+## Start here
 
-| Tool | Package / repo | Install |
-|------|----------------|---------|
-| **Terraform / OpenTofu** | [`pathlyhq/pathly`](https://registry.terraform.io/providers/pathlyhq/pathly) · [terraform-provider-pathly](https://github.com/pathlyhq/terraform-provider-pathly) | `source = "pathlyhq/pathly"` |
-| **TypeScript / JS** | [`@pathly/sdk`](https://www.npmjs.com/package/@pathly/sdk) · [pathly-sdk-typescript](https://github.com/pathlyhq/pathly-sdk-typescript) | `npm i @pathly/sdk` |
-| **Python** | [`pathly`](https://pypi.org/project/pathly/) · [pathly-sdk-python](https://github.com/pathlyhq/pathly-sdk-python) | `pip install pathly` |
-| **Go** | [pathly-sdk-go](https://github.com/pathlyhq/pathly-sdk-go) | `go get github.com/pathlyhq/pathly-sdk-go@v0.1.0` |
-| **PHP** | [`pathlyhq/sdk`](https://packagist.org/packages/pathlyhq/sdk) · [pathly-sdk-php](https://github.com/pathlyhq/pathly-sdk-php) | `composer require pathlyhq/sdk` |
-| **Ruby** | [pathly-sdk-ruby](https://github.com/pathlyhq/pathly-sdk-ruby) | `gem "pathly", git: "…"` |
-| **Pulumi** | [`@pathly/pulumi`](https://www.npmjs.com/package/@pathly/pulumi) · [pathly-pulumi](https://github.com/pathlyhq/pathly-pulumi) | `npm i @pathly/pulumi` |
-| **CDKTF** | [`@pathly/cdktf`](https://www.npmjs.com/package/@pathly/cdktf) · [pathly-cdktf](https://github.com/pathlyhq/pathly-cdktf) | `npm i @pathly/cdktf` |
-| **Ansible** | [pathly-ansible](https://github.com/pathlyhq/pathly-ansible) | `ansible-galaxy collection install pathlyhq.pathly` |
-| **GitHub Action** | [pathly-action](https://github.com/pathlyhq/pathly-action) | `uses: pathlyhq/pathly-action@v1` |
-| **GitLab CI** | [gitlab.com/pathly1/provider/gitlab-ci](https://gitlab.com/pathly1/provider/gitlab-ci) | CI Catalog components |
-| **Kubernetes** | [pathly-k8s-operator](https://github.com/pathlyhq/pathly-k8s-operator) | CRDs + operator (GHCR) |
-| **Crossplane** | [pathly-crossplane](https://github.com/pathlyhq/pathly-crossplane) | Provider package (GHCR) |
-| **Postman** | [pathly-postman](https://github.com/pathlyhq/pathly-postman) | Import collection |
-| **IaC platforms** | [pathly-iac-platforms](https://github.com/pathlyhq/pathly-iac-platforms) | Spacelift / Env0 / Scalr |
-| **OpenTofu examples** | [pathly-opentofu](https://github.com/pathlyhq/pathly-opentofu) | Drop-in modules |
+| | What | Use it for |
+|---|---|---|
+| **GitHub Action** | [pathly-action](https://github.com/Pathlyhq/pathly-action) · `uses: pathlyhq/pathly-action@v1` | Fail a deploy when a Ping, Flow or Chain is red |
+| **CI gate demo** | [pathly-ci-gate-demo](https://github.com/Pathlyhq/pathly-ci-gate-demo) | A minimal workflow you can copy |
+| **Terraform** | [terraform-provider-pathly](https://github.com/Pathlyhq/terraform-provider-pathly) · `source = "pathlyhq/pathly"` | Manage checks as code |
 
-## Quick start
+GitLab users: CI/CD Catalog components at [gitlab.com/pathly1/provider/gitlab-ci](https://gitlab.com/pathly1/provider/gitlab-ci).
 
-```bash
-export PATHLY_API_TOKEN=sp_…   # Settings → API keys on pathlyhq.com
+## Auth
 
-# TypeScript
-npm i @pathly/sdk
+Create a key in **Settings → Tech → Integrations**, store it as `PATHLY_API_TOKEN` in your CI secrets. Never commit it, never put it in `.tf` files. All clients call `/v1` with `Authorization: Bearer`, `Idempotency-Key` on writes, `Retry-After` on `429`.
 
-# Python
-pip install pathly
+Browser journeys are recorded in the app, not in code: credentials must not land in Terraform state or playbooks.
 
-# Terraform
-# source = "pathlyhq/pathly"
-```
+<details>
+<summary>Other clients (early, v0.1)</summary>
 
-Create a free **Solo** plan, issue a scoped key, never put the token in `.tf` files or git.
+These thin clients wrap the same `/v1` API. They are early: pin a version and open an issue if something is missing.
 
-## Same API everywhere
+- SDKs: [TypeScript](https://github.com/Pathlyhq/pathly-sdk-typescript) (`npm i @pathly/sdk`) · [Python](https://github.com/Pathlyhq/pathly-sdk-python) (`pip install pathly`) · [Go](https://github.com/Pathlyhq/pathly-sdk-go) · [PHP](https://github.com/Pathlyhq/pathly-sdk-php) (`composer require pathlyhq/sdk`) · [Ruby](https://github.com/Pathlyhq/pathly-sdk-ruby)
+- IaC: [Pulumi](https://github.com/Pathlyhq/pathly-pulumi) · [CDKTF](https://github.com/Pathlyhq/pathly-cdktf) · [OpenTofu examples](https://github.com/Pathlyhq/pathly-opentofu) · [Ansible](https://github.com/Pathlyhq/pathly-ansible) · [Spacelift / Env0 / Scalr](https://github.com/Pathlyhq/pathly-iac-platforms)
+- Kubernetes: [operator](https://github.com/Pathlyhq/pathly-k8s-operator) · [Crossplane provider](https://github.com/Pathlyhq/pathly-crossplane)
+- [Postman collection](https://github.com/Pathlyhq/pathly-postman)
 
-All SDKs and providers call **`/v1`** with:
-
-- `Authorization: Bearer $PATHLY_API_TOKEN`
-- `Idempotency-Key` on writes
-- `Retry-After` on `429`
-- Cursor pagination (`limit` + `cursor`)
-
-Browser journeys stay in the console (credentials must not land in state or playbooks).
-
-## Links
-
-- [Developers docs](https://pathlyhq.com/en/developers?utm_source=github&utm_medium=org_profile&utm_campaign=b2d) (FR / EN / ES / DE)
-- [Status & product](https://pathlyhq.com/?utm_source=github&utm_medium=org_profile&utm_campaign=b2d)
-- Author: **Pathly** · **Simon Raynaud** · keyral
+</details>
 
 ---
 
-© Pathly · Built for DevOps, SRE and platform teams.
+Hosted in the EU (europe-west1). Built by Simon Raynaud ([keyral](https://github.com/keyral)).
