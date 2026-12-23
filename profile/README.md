@@ -1,11 +1,13 @@
 # Pathly
 
-**Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.**
+**Pathly is an AI agent that tries your website like a customer and warns you, with a picture, when the contact form or the cart breaks.**
 
-Uptime checks tell you the server answered. Pathly replays the journeys that matter (login, cart, checkout) in a real Chrome from the EU, and tells you which step broke, with a screenshot.
+Uptime checks tell you the server answered. Pathly finds what must work on your site, replays it in a real Chrome from the EU, and tells you which step broke, with a screenshot. It never pays.
+
+**Price:** €7, €19 or €49 per scenario per month, excluding VAT (every hour, every 15 minutes or every 5 minutes). 14-day trial, no card. 50 pages watched for free.
 
 - **Try it without an account**: [pathlyhq.com/try-flow](https://pathlyhq.com/en/try-flow?utm_source=github&utm_medium=org_profile&utm_campaign=b2d)
-- **Developers docs**: [pathlyhq.com/developers](https://pathlyhq.com/en/developers?utm_source=github&utm_medium=org_profile&utm_campaign=b2d) (EN / FR / ES / DE)
+- **Developers docs**: [pathlyhq.com/developers](https://pathlyhq.com/en/developers?utm_source=github&utm_medium=org_profile&utm_campaign=b2d) (EN / FR / ES / DE / IT / PT)
 - **OpenAPI**: `https://api.pathlyhq.com/public/openapi.json`
 
 ## Start here
@@ -16,7 +18,9 @@ Uptime checks tell you the server answered. Pathly replays the journeys that mat
 | **CI gate demo** | [pathly-ci-gate-demo](https://github.com/Pathlyhq/pathly-ci-gate-demo) | A minimal workflow you can copy |
 | **Terraform** | [terraform-provider-pathly](https://github.com/Pathlyhq/terraform-provider-pathly) · `source = "pathlyhq/pathly"` | Manage checks as code |
 
-GitLab users: CI/CD Catalog components at [gitlab.com/pathly1/provider/gitlab-ci](https://gitlab.com/pathly1/provider/gitlab-ci).
+GitLab users: templates to include, at [pathly-gitlab-ci](https://github.com/Pathlyhq/pathly-gitlab-ci).
+
+Command line: [`npx @pathly/cli check https://shop.example`](https://www.npmjs.com/package/@pathly/cli). AI assistants: [pathly-mcp](https://github.com/Pathlyhq/pathly-mcp).
 
 ## Auth
 
@@ -25,7 +29,7 @@ Create a key in **Settings → Tech → Integrations**, store it as `PATHLY_API_
 Browser journeys are recorded in the app, not in code: credentials must not land in Terraform state or playbooks.
 
 <details>
-<summary>Other clients (early, v0.1)</summary>
+<summary>Other clients</summary>
 
 These thin clients wrap the same `/v1` API. They are early: pin a version and open an issue if something is missing.
 
@@ -38,4 +42,4 @@ These thin clients wrap the same `/v1` API. They are early: pin a version and op
 
 ---
 
-Hosted in the EU (europe-west1). Built by Simon Raynaud ([keyral](https://github.com/keyral)).
+Hosted in the EU (europe-west1).
